@@ -1,0 +1,473 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Exo+2:ital,wght@0,300;0,400;0,500;0,700;1,300&family=JetBrains+Mono:wght@400;500&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+--bg:#07080C;--surf:#0D1018;--card:#111622;--card2:#161D2B;--bdr:rgba(255,255,255,0.07);--bdr2:rgba(255,255,255,0.13);
+--blue:#1A7FE8;--blue2:#2B9BFF;--blue3:#4DB8FF;--blueglow:rgba(26,127,232,0.15);
+--sil:#BDC9DE;--sil2:#6E7E96;--sil3:#E4EBF5;--white:#fff;
+--ok:#2EE8A0;--warn:#FFB340;--err:#FF4D4D;
+--fd:'Rajdhani',sans-serif;--fb:'Exo 2',sans-serif;--fm:'JetBrains Mono',monospace;
+}
+body{background:var(--bg);color:var(--sil);font-family:var(--fb);font-size:14px;line-height:1.6;overflow-x:hidden}
+
+/* GRID BACKGROUND */
+.grid-bg{position:relative}
+.grid-bg::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(26,127,232,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(26,127,232,0.04) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0}
+.grid-bg>*{position:relative;z-index:1}
+
+/* NAV */
+nav{background:rgba(7,8,12,0.92);border-bottom:1px solid var(--bdr);padding:0 48px;display:flex;align-items:center;height:58px;gap:24px;position:sticky;top:0;z-index:100;backdrop-filter:blur(8px)}
+.nav-logo{font-family:var(--fd);font-size:20px;font-weight:700;letter-spacing:.06em;color:var(--white);text-decoration:none;display:flex;align-items:center;gap:3px}
+.nav-logo span{color:var(--blue2)}
+.nav-links{display:flex;align-items:center;gap:2px;flex:1;margin-left:24px}
+.nl{font-family:var(--fd);font-size:12px;font-weight:600;letter-spacing:.1em;color:var(--sil2);text-decoration:none;padding:5px 11px;border-radius:6px;text-transform:uppercase;transition:all .15s;cursor:pointer}
+.nl:hover,.nl.on{color:var(--blue3);background:var(--blueglow)}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.nav-status{display:flex;align-items:center;gap:6px;font-family:var(--fm);font-size:11px;color:var(--ok);padding:4px 10px;background:rgba(46,232,160,0.07);border:1px solid rgba(46,232,160,0.18);border-radius:999px}
+.status-pulse{width:6px;height:6px;border-radius:50%;background:var(--ok);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.nav-hire{font-family:var(--fd);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:7px 16px;border-radius:7px;background:var(--blue);color:var(--white);border:none;cursor:pointer;transition:background .15s}
+.nav-hire:hover{background:var(--blue2)}
+
+/* HERO */
+.hero{min-height:90vh;display:flex;flex-direction:column;justify-content:center;padding:80px 48px 64px;border-bottom:1px solid var(--bdr)}
+.hero-meta{display:flex;align-items:center;gap:10px;margin-bottom:28px}
+.hero-chip{font-family:var(--fm);font-size:11px;color:var(--blue3);background:var(--blueglow);border:1px solid rgba(26,127,232,0.25);border-radius:999px;padding:4px 12px}
+.hero-line{height:1px;width:32px;background:var(--blue)}
+.hero-intro{font-family:var(--fm);font-size:13px;color:var(--sil2)}
+.hero-name{font-family:var(--fd);font-size:clamp(42px,7vw,72px);font-weight:700;line-height:1;letter-spacing:.02em;color:var(--white);margin-bottom:8px}
+.hero-name span{color:transparent;-webkit-text-stroke:1px var(--blue2)}
+.hero-title{font-family:var(--fd);font-size:clamp(18px,3vw,28px);font-weight:400;color:var(--sil2);margin-bottom:28px;letter-spacing:.04em}
+.hero-title b{color:var(--blue3);font-weight:500}
+.hero-bio{font-size:15px;color:var(--sil2);max-width:520px;line-height:1.8;margin-bottom:36px;font-weight:300}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:56px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:8px;font-family:var(--fd);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;border:none;transition:all .15s;text-decoration:none}
+.btn-p{background:var(--blue);color:var(--white)}
+.btn-p:hover{background:var(--blue2);transform:translateY(-1px)}
+.btn-g{background:transparent;border:1px solid var(--bdr2);color:var(--sil)}
+.btn-g:hover{border-color:var(--blue);color:var(--blue3)}
+.hero-quick{display:flex;gap:32px;flex-wrap:wrap}
+.hq{display:flex;flex-direction:column;gap:4px}
+.hq-val{font-family:var(--fd);font-size:28px;font-weight:700;color:var(--white);line-height:1}
+.hq-val span{color:var(--blue2)}
+.hq-label{font-size:11px;color:var(--sil2);letter-spacing:.1em;text-transform:uppercase}
+
+/* TERMINAL CARD */
+.term-float{position:absolute;right:48px;top:50%;transform:translateY(-50%);width:320px;background:var(--card);border:1px solid var(--bdr2);border-radius:14px;overflow:hidden;display:none}
+@media(min-width:900px){.term-float{display:block}}
+.term-bar{background:#0A0C12;padding:10px 14px;display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--bdr)}
+.term-dot{width:10px;height:10px;border-radius:50%}
+.term-title{font-family:var(--fm);font-size:11px;color:var(--sil2);margin-left:6px}
+.term-body{padding:16px;font-family:var(--fm);font-size:12px;line-height:1.9}
+.tc{color:var(--sil2)}
+.tg{color:var(--ok)}
+.tb{color:var(--blue3)}
+.tw{color:var(--white)}
+.ty{color:var(--warn)}
+.cursor{display:inline-block;width:8px;height:14px;background:var(--blue3);vertical-align:middle;animation:blink 1s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+/* SECTION SHARED */
+.sec{padding:72px 48px;border-bottom:1px solid var(--bdr)}
+.eyebrow{font-family:var(--fd);font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--blue3);margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:'';width:20px;height:1px;background:var(--blue)}
+.sec-h{font-family:var(--fd);font-size:34px;font-weight:700;color:var(--white);margin-bottom:10px;line-height:1.1;letter-spacing:.02em}
+.sec-sub{font-size:14px;color:var(--sil2);margin-bottom:40px;font-weight:300;max-width:480px;line-height:1.8}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+@media(max-width:700px){.about-grid{grid-template-columns:1fr}}
+.about-left{}
+.about-p{font-size:14px;color:var(--sil);line-height:1.9;margin-bottom:16px;font-weight:300}
+.about-p b{color:var(--white);font-weight:500}
+.skills-title{font-family:var(--fd);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--sil2);margin-bottom:14px;margin-top:28px}
+.skill-tags{display:flex;flex-wrap:wrap;gap:7px}
+.tag{font-family:var(--fm);font-size:11px;padding:4px 10px;border-radius:6px;background:var(--card2);border:1px solid var(--bdr);color:var(--sil);transition:all .15s;cursor:default}
+.tag:hover{border-color:var(--blue);color:var(--blue3)}
+.tag.blue{background:var(--blueglow);border-color:rgba(26,127,232,0.28);color:var(--blue3)}
+.cert-list{display:flex;flex-direction:column;gap:10px}
+.cert{background:var(--card);border:1px solid var(--bdr);border-radius:10px;padding:14px 16px;display:flex;align-items:center;gap:14px;transition:border-color .2s}
+.cert:hover{border-color:rgba(26,127,232,0.35)}
+.cert-icon{width:38px;height:38px;border-radius:9px;background:var(--blueglow);border:1px solid rgba(26,127,232,0.22);display:flex;align-items:center;justify-content:center;color:var(--blue2);font-size:18px;flex-shrink:0}
+.cert-name{font-family:var(--fd);font-size:14px;font-weight:600;color:var(--white)}
+.cert-org{font-size:12px;color:var(--sil2)}
+.cert-year{font-family:var(--fm);font-size:11px;color:var(--ok);margin-left:auto;flex-shrink:0}
+
+/* EXPERIENCE */
+.timeline{display:flex;flex-direction:column;gap:0;position:relative}
+.timeline::before{content:'';position:absolute;left:15px;top:20px;bottom:20px;width:1px;background:var(--bdr2)}
+.tl-item{display:flex;gap:24px;padding-bottom:32px;position:relative}
+.tl-item:last-child{padding-bottom:0}
+.tl-dot{width:31px;height:31px;border-radius:50%;background:var(--card);border:1px solid var(--bdr2);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--sil2);font-size:14px;z-index:1;position:relative}
+.tl-dot.active{border-color:var(--blue);color:var(--blue2);background:var(--blueglow)}
+.tl-content{padding-top:4px;flex:1}
+.tl-period{font-family:var(--fm);font-size:11px;color:var(--sil2);margin-bottom:6px}
+.tl-role{font-family:var(--fd);font-size:17px;font-weight:600;color:var(--white);margin-bottom:2px}
+.tl-company{font-size:13px;color:var(--blue3);margin-bottom:10px}
+.tl-desc{font-size:13px;color:var(--sil2);line-height:1.8;font-weight:300}
+.tl-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tl-chip{font-family:var(--fm);font-size:10px;padding:3px 8px;border-radius:4px;background:var(--card2);border:1px solid var(--bdr);color:var(--sil2)}
+
+/* BLOG */
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.blog-card{background:var(--card);border:1px solid var(--bdr);border-radius:14px;overflow:hidden;transition:border-color .2s;cursor:pointer}
+.blog-card:hover{border-color:rgba(26,127,232,0.4)}
+.blog-thumb{height:120px;display:flex;align-items:center;justify-content:center;font-size:32px;border-bottom:1px solid var(--bdr)}
+.blog-thumb.t1{background:linear-gradient(135deg,#07080C 0%,#0C1A30 100%)}
+.blog-thumb.t2{background:linear-gradient(135deg,#07080C 0%,#0C2010 100%)}
+.blog-thumb.t3{background:linear-gradient(135deg,#07080C 0%,#200C0C 100%)}
+.blog-thumb.t4{background:linear-gradient(135deg,#07080C 0%,#1A160C 100%)}
+.blog-body{padding:16px}
+.blog-tag{font-family:var(--fm);font-size:10px;color:var(--blue3);background:var(--blueglow);border:1px solid rgba(26,127,232,0.22);border-radius:4px;padding:2px 7px;display:inline-block;margin-bottom:8px}
+.blog-title{font-family:var(--fd);font-size:15px;font-weight:600;color:var(--white);margin-bottom:6px;line-height:1.35}
+.blog-excerpt{font-size:12px;color:var(--sil2);line-height:1.7;margin-bottom:12px;font-weight:300}
+.blog-meta{display:flex;align-items:center;justify-content:space-between;font-family:var(--fm);font-size:11px;color:var(--sil2)}
+.blog-read{color:var(--blue3);display:flex;align-items:center;gap:4px}
+
+/* CONTACT */
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+@media(max-width:700px){.contact-wrap{grid-template-columns:1fr}}
+.contact-left p{font-size:14px;color:var(--sil2);line-height:1.9;margin-bottom:24px;font-weight:300}
+.contact-links{display:flex;flex-direction:column;gap:10px}
+.clink{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--card);border:1px solid var(--bdr);border-radius:10px;text-decoration:none;transition:border-color .2s;color:var(--sil)}
+.clink:hover{border-color:var(--blue);color:var(--blue3)}
+.clink i{font-size:18px;color:var(--blue2);flex-shrink:0}
+.clink-label{font-size:12px;color:var(--sil2)}
+.clink-val{font-family:var(--fd);font-size:14px;font-weight:600;color:var(--white)}
+.form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.form-label{font-family:var(--fd);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--sil2)}
+.form-input{background:var(--surf);border:1px solid var(--bdr);border-radius:8px;padding:10px 14px;color:var(--white);font-family:var(--fb);font-size:13px;outline:none;transition:border-color .15s;width:100%}
+.form-input:focus{border-color:var(--blue)}
+.form-input::placeholder{color:var(--sil2)}
+textarea.form-input{resize:vertical;min-height:100px}
+.send-btn{width:100%;padding:12px;border-radius:8px;background:var(--blue);color:var(--white);font-family:var(--fd);font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border:none;cursor:pointer;transition:background .15s;display:flex;align-items:center;justify-content:center;gap:8px}
+.send-btn:hover{background:var(--blue2)}
+
+/* FOOTER */
+footer{padding:28px 48px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.foot-logo{font-family:var(--fd);font-size:16px;font-weight:700;color:var(--white);letter-spacing:.05em}
+.foot-logo span{color:var(--blue2)}
+.foot-copy{font-family:var(--fm);font-size:11px;color:var(--sil2)}
+.foot-social{display:flex;gap:7px}
+.soc{width:30px;height:30px;border-radius:7px;background:var(--card);border:1px solid var(--bdr);display:flex;align-items:center;justify-content:center;color:var(--sil2);font-size:14px;text-decoration:none;transition:all .15s;cursor:pointer}
+.soc:hover{border-color:var(--blue);color:var(--blue2)}
+
+/* NAV ACTIVE JS */
+.page-section{padding:0}
+</style>
+
+<h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">AK — Personal website for a Security and IT Professional, including hero, about, experience, blog, and contact sections</h2>
+
+<div class="grid-bg">
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">A<span>K</span></a>
+  <div class="nav-links">
+    <span class="nl on" onclick="scrollTo('s-about')">About</span>
+    <span class="nl" onclick="scrollTo('s-exp')">Experience</span>
+    <span class="nl" onclick="scrollTo('s-blog')">Blog</span>
+    <span class="nl" onclick="scrollTo('s-contact')">Contact</span>
+  </div>
+  <div class="nav-right">
+    <div class="nav-status"><div class="status-pulse"></div> Available for work</div>
+    <button class="nav-hire" onclick="scrollTo('s-contact')">Hire me</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero" style="position:relative" id="s-hero">
+  <div style="max-width:560px">
+    <div class="hero-meta">
+      <div class="hero-chip">Security / IT Professional</div>
+      <div class="hero-line"></div>
+      <div class="hero-intro">Based in Mogadishu, SO</div>
+    </div>
+    <div class="hero-name">Hello, I'm<br><span>AK</span></div>
+    <div class="hero-title">I <b>secure</b> systems · I <b>break</b> things first</div>
+    <p class="hero-bio">Cybersecurity professional specializing in threat detection, incident response, and zero-trust architecture. I help organizations build defenses that actually hold.</p>
+    <div class="hero-actions">
+      <span class="btn btn-p" onclick="scrollTo('s-contact')"><i class="ti ti-mail" aria-hidden="true"></i> Get in touch</span>
+      <span class="btn btn-g" onclick="scrollTo('s-blog')"><i class="ti ti-article" aria-hidden="true"></i> Read my blog</span>
+    </div>
+    <div class="hero-quick">
+      <div class="hq"><div class="hq-val">7<span>+</span></div><div class="hq-label">Years experience</div></div>
+      <div class="hq"><div class="hq-val">40<span>+</span></div><div class="hq-label">Systems secured</div></div>
+      <div class="hq"><div class="hq-val">3<span>x</span></div><div class="hq-label">Certs earned</div></div>
+      <div class="hq"><div class="hq-val"><span>0</span></div><div class="hq-label">Breaches on watch</div></div>
+    </div>
+  </div>
+
+  <!-- Terminal float -->
+  <div class="term-float">
+    <div class="term-bar">
+      <div class="term-dot" style="background:#FF5F57"></div>
+      <div class="term-dot" style="background:#FEBC2E"></div>
+      <div class="term-dot" style="background:#28C840"></div>
+      <span class="term-title">ak@security ~ bash</span>
+    </div>
+    <div class="term-body">
+      <div><span class="tg">ak</span><span class="tc">@</span><span class="tb">kali</span><span class="tc">:~$</span> <span class="tw">whoami</span></div>
+      <div style="margin-top:2px"><span class="ty">AK — Security Engineer</span></div>
+      <div style="margin-top:8px"><span class="tg">ak</span><span class="tc">@</span><span class="tb">kali</span><span class="tc">:~$</span> <span class="tw">cat skills.txt</span></div>
+      <div style="margin-top:2px">
+        <div><span class="tc">› </span><span class="tb">Penetration Testing</span></div>
+        <div><span class="tc">› </span><span class="tb">Incident Response</span></div>
+        <div><span class="tc">› </span><span class="tb">Zero-Trust Architecture</span></div>
+        <div><span class="tc">› </span><span class="tb">SIEM / SOC Operations</span></div>
+        <div><span class="tc">› </span><span class="tb">Malware Analysis</span></div>
+      </div>
+      <div style="margin-top:8px"><span class="tg">ak</span><span class="tc">@</span><span class="tb">kali</span><span class="tc">:~$</span> <span class="tw">status --now</span></div>
+      <div style="margin-top:2px"><span class="tc">→ </span><span class="tg">Available · Open to roles</span></div>
+      <div style="margin-top:8px"><span class="tg">ak</span><span class="tc">@</span><span class="tb">kali</span><span class="tc">:~$</span> <span class="cursor"></span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="sec" id="s-about">
+  <div class="eyebrow">About me</div>
+  <h2 class="sec-h">Security is not a product.<br>It's a mindset.</h2>
+  <div class="about-grid">
+    <div class="about-left">
+      <p class="about-p">I'm a <b>cybersecurity engineer</b> with 7+ years protecting critical infrastructure, enterprise networks, and cloud environments from evolving threats. My background spans offensive and defensive security — I think like an attacker to defend like a pro.</p>
+      <p class="about-p">Currently focused on <b>zero-trust architecture</b>, AI-assisted threat detection, and building security cultures inside organizations that treat it as an afterthought.</p>
+      <p class="about-p">When I'm not in the terminal, I'm writing about security on this blog — breaking down complex topics for engineers and decision-makers alike.</p>
+      <div class="skills-title">Core skills</div>
+      <div class="skill-tags">
+        <span class="tag blue">Penetration Testing</span>
+        <span class="tag blue">Zero-Trust</span>
+        <span class="tag blue">SIEM / SOC</span>
+        <span class="tag blue">Incident Response</span>
+        <span class="tag">Python</span>
+        <span class="tag">Bash</span>
+        <span class="tag">Kali Linux</span>
+        <span class="tag">Splunk</span>
+        <span class="tag">Wireshark</span>
+        <span class="tag">Metasploit</span>
+        <span class="tag">AWS Security</span>
+        <span class="tag">Nmap</span>
+        <span class="tag">Burp Suite</span>
+        <span class="tag">OSINT</span>
+        <span class="tag">Forensics</span>
+      </div>
+    </div>
+    <div>
+      <div class="skills-title" style="margin-top:0">Certifications</div>
+      <div class="cert-list">
+        <div class="cert">
+          <div class="cert-icon"><i class="ti ti-shield-check" aria-hidden="true"></i></div>
+          <div>
+            <div class="cert-name">CEH — Certified Ethical Hacker</div>
+            <div class="cert-org">EC-Council</div>
+          </div>
+          <div class="cert-year">2022</div>
+        </div>
+        <div class="cert">
+          <div class="cert-icon"><i class="ti ti-lock" aria-hidden="true"></i></div>
+          <div>
+            <div class="cert-name">CompTIA Security+</div>
+            <div class="cert-org">CompTIA</div>
+          </div>
+          <div class="cert-year">2020</div>
+        </div>
+        <div class="cert">
+          <div class="cert-icon"><i class="ti ti-cloud" aria-hidden="true"></i></div>
+          <div>
+            <div class="cert-name">AWS Security Specialty</div>
+            <div class="cert-org">Amazon Web Services</div>
+          </div>
+          <div class="cert-year">2023</div>
+        </div>
+        <div class="cert">
+          <div class="cert-icon"><i class="ti ti-cpu" aria-hidden="true"></i></div>
+          <div>
+            <div class="cert-name">OSCP — In progress</div>
+            <div class="cert-org">Offensive Security</div>
+          </div>
+          <div class="cert-year" style="color:var(--warn)">2025</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<div class="sec" id="s-exp">
+  <div class="eyebrow">Experience</div>
+  <h2 class="sec-h">Where I've made an impact</h2>
+  <p class="sec-sub">Seven years across startups, enterprises, and consulting — always on the front lines.</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot active"><i class="ti ti-briefcase" aria-hidden="true"></i></div>
+      <div class="tl-content">
+        <div class="tl-period">2022 — Present</div>
+        <div class="tl-role">Senior Security Engineer</div>
+        <div class="tl-company">Axiom Networks · Full-time</div>
+        <div class="tl-desc">Lead threat detection and incident response for a 500-node enterprise network. Architected zero-trust policy rollout that reduced lateral movement risk by 84%. Manage a team of 3 junior analysts.</div>
+        <div class="tl-chips"><span class="tl-chip">Zero-Trust</span><span class="tl-chip">SIEM</span><span class="tl-chip">Splunk</span><span class="tl-chip">IR</span></div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"><i class="ti ti-code" aria-hidden="true"></i></div>
+      <div class="tl-content">
+        <div class="tl-period">2020 — 2022</div>
+        <div class="tl-role">Penetration Tester</div>
+        <div class="tl-company">RedForce Consulting · Contract</div>
+        <div class="tl-desc">Conducted 40+ red team engagements across financial, healthcare, and government sectors. Identified critical RCE vulnerabilities in 3 Fortune 500 client environments. Authored comprehensive remediation reports.</div>
+        <div class="tl-chips"><span class="tl-chip">Red Team</span><span class="tl-chip">Metasploit</span><span class="tl-chip">Burp Suite</span><span class="tl-chip">OSINT</span></div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"><i class="ti ti-server" aria-hidden="true"></i></div>
+      <div class="tl-content">
+        <div class="tl-period">2018 — 2020</div>
+        <div class="tl-role">SOC Analyst L2</div>
+        <div class="tl-company">SecureBase · Full-time</div>
+        <div class="tl-desc">Monitored and triaged 200+ daily alerts across client environments. Developed custom SIEM detection rules that improved true-positive rate by 60%. On-call rotation for critical incident response.</div>
+        <div class="tl-chips"><span class="tl-chip">SOC</span><span class="tl-chip">SIEM</span><span class="tl-chip">Wireshark</span><span class="tl-chip">Malware Analysis</span></div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"><i class="ti ti-school" aria-hidden="true"></i></div>
+      <div class="tl-content">
+        <div class="tl-period">2014 — 2018</div>
+        <div class="tl-role">B.Sc. Computer Science</div>
+        <div class="tl-company">University — Major: Cybersecurity</div>
+        <div class="tl-desc">Graduated with honours. Dissertation on adversarial machine learning in intrusion detection systems. Founded the university's first ethical hacking club.</div>
+        <div class="tl-chips"><span class="tl-chip">Networking</span><span class="tl-chip">Cryptography</span><span class="tl-chip">ML</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BLOG -->
+<div class="sec" id="s-blog">
+  <div class="eyebrow">Blog</div>
+  <h2 class="sec-h">Security, decoded</h2>
+  <p class="sec-sub">I write about real-world threats, tools, techniques, and the human side of cybersecurity — no fluff.</p>
+  <div class="blog-grid">
+    <div class="blog-card">
+      <div class="blog-thumb t1"><i class="ti ti-shield-x" aria-hidden="true" style="font-size:36px;color:#1A7FE8;opacity:.7"></i></div>
+      <div class="blog-body">
+        <div class="blog-tag">Ransomware</div>
+        <div class="blog-title">How modern ransomware evades your EDR</div>
+        <div class="blog-excerpt">A deep dive into living-off-the-land techniques attackers use to bypass endpoint detection — and what actually stops them.</div>
+        <div class="blog-meta"><span>May 2, 2026</span><span class="blog-read">8 min <i class="ti ti-arrow-right" aria-hidden="true" style="font-size:12px"></i></span></div>
+      </div>
+    </div>
+    <div class="blog-card">
+      <div class="blog-thumb t2"><i class="ti ti-network" aria-hidden="true" style="font-size:36px;color:#2EE8A0;opacity:.7"></i></div>
+      <div class="blog-body">
+        <div class="blog-tag">Zero-Trust</div>
+        <div class="blog-title">Zero-trust for small teams: a practical guide</div>
+        <div class="blog-excerpt">You don't need a $500k budget to implement zero-trust. Here's how I rolled it out for a 50-person company in 6 weeks.</div>
+        <div class="blog-meta"><span>Apr 18, 2026</span><span class="blog-read">12 min <i class="ti ti-arrow-right" aria-hidden="true" style="font-size:12px"></i></span></div>
+      </div>
+    </div>
+    <div class="blog-card">
+      <div class="blog-thumb t3"><i class="ti ti-bug" aria-hidden="true" style="font-size:36px;color:#FF4D4D;opacity:.7"></i></div>
+      <div class="blog-body">
+        <div class="blog-tag">Red Team</div>
+        <div class="blog-title">5 OSINT techniques I use before every pentest</div>
+        <div class="blog-excerpt">Reconnaissance is 80% of the job. These five methods consistently surface attack vectors that automated scanners miss.</div>
+        <div class="blog-meta"><span>Apr 5, 2026</span><span class="blog-read">6 min <i class="ti ti-arrow-right" aria-hidden="true" style="font-size:12px"></i></span></div>
+      </div>
+    </div>
+    <div class="blog-card">
+      <div class="blog-thumb t4"><i class="ti ti-terminal-2" aria-hidden="true" style="font-size:36px;color:#FFB340;opacity:.7"></i></div>
+      <div class="blog-body">
+        <div class="blog-tag">Tools</div>
+        <div class="blog-title">My 2026 security toolkit: what I actually use</div>
+        <div class="blog-excerpt">A no-BS breakdown of the tools in my daily workflow — from SIEM to scripting, and why I ditched three popular ones.</div>
+        <div class="blog-meta"><span>Mar 22, 2026</span><span class="blog-read">10 min <i class="ti ti-arrow-right" aria-hidden="true" style="font-size:12px"></i></span></div>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:24px;text-align:center">
+    <span class="btn btn-g"><i class="ti ti-articles" aria-hidden="true"></i> View all posts</span>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="sec" id="s-contact">
+  <div class="eyebrow">Contact</div>
+  <h2 class="sec-h">Let's work together</h2>
+  <div class="contact-wrap">
+    <div class="contact-left">
+      <p>Whether you need a security audit, a penetration test, a conference speaker, or someone to help build your security team's culture — I'm open to the conversation.</p>
+      <div class="contact-links">
+        <a class="clink" href="#">
+          <i class="ti ti-mail" aria-hidden="true"></i>
+          <div><div class="clink-label">Email</div><div class="clink-val">ak@security.io</div></div>
+          <i class="ti ti-arrow-right" aria-hidden="true" style="margin-left:auto;font-size:15px;color:var(--sil2)"></i>
+        </a>
+        <a class="clink" href="#">
+          <i class="ti ti-brand-linkedin" aria-hidden="true"></i>
+          <div><div class="clink-label">LinkedIn</div><div class="clink-val">linkedin.com/in/ak-security</div></div>
+          <i class="ti ti-arrow-right" aria-hidden="true" style="margin-left:auto;font-size:15px;color:var(--sil2)"></i>
+        </a>
+        <a class="clink" href="#">
+          <i class="ti ti-brand-github" aria-hidden="true"></i>
+          <div><div class="clink-label">GitHub</div><div class="clink-val">github.com/ak-sec</div></div>
+          <i class="ti ti-arrow-right" aria-hidden="true" style="margin-left:auto;font-size:15px;color:var(--sil2)"></i>
+        </a>
+        <a class="clink" href="#">
+          <i class="ti ti-brand-x" aria-hidden="true"></i>
+          <div><div class="clink-label">X / Twitter</div><div class="clink-val">@ak_infosec</div></div>
+          <i class="ti ti-arrow-right" aria-hidden="true" style="margin-left:auto;font-size:15px;color:var(--sil2)"></i>
+        </a>
+      </div>
+    </div>
+    <div>
+      <div class="form-group">
+        <label class="form-label">Your name</label>
+        <input class="form-input" type="text" placeholder="Jane Smith">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email address</label>
+        <input class="form-input" type="email" placeholder="jane@company.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Subject</label>
+        <input class="form-input" type="text" placeholder="Security audit · Speaking · Consulting">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Message</label>
+        <textarea class="form-input" placeholder="Tell me about your project or what you need..."></textarea>
+      </div>
+      <button class="send-btn"><i class="ti ti-send" aria-hidden="true"></i> Send message</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-logo">A<span>K</span></div>
+  <div class="foot-copy">© 2026 AK · Security / IT Professional · Mogadishu, SO</div>
+  <div class="foot-social">
+    <a class="soc" href="#" aria-label="GitHub"><i class="ti ti-brand-github" aria-hidden="true"></i></a>
+    <a class="soc" href="#" aria-label="LinkedIn"><i class="ti ti-brand-linkedin" aria-hidden="true"></i></a>
+    <a class="soc" href="#" aria-label="Twitter"><i class="ti ti-brand-x" aria-hidden="true"></i></a>
+    <a class="soc" href="#" aria-label="Email"><i class="ti ti-mail" aria-hidden="true"></i></a>
+  </div>
+</footer>
+
+</div>
+
+<script>
+function scrollTo(id){
+  const el=document.getElementById(id);
+  if(el)el.scrollIntoView({behavior:'smooth'});
+  document.querySelectorAll('.nl').forEach(n=>n.classList.remove('on'));
+  event.target.classList.add('on');
+}
+document.querySelectorAll('.blog-card').forEach(c=>{
+  c.addEventListener('click',()=>sendPrompt('Write a full blog post: '+c.querySelector('.blog-title').textContent+' ↗'));
+});
+document.querySelector('.send-btn').addEventListener('click',function(){
+  const n=document.querySelector('input[placeholder="Jane Smith"]').value;
+  const m=document.querySelector('textarea').value;
+  if(n||m)sendPrompt('Draft a professional reply to this contact form submission from '+n+': "'+m+'" ↗');
+});
+</script>
